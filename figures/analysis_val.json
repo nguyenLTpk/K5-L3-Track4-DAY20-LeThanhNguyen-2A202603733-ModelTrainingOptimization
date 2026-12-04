@@ -1,0 +1,230 @@
+{
+ "base_s0": {
+  "imgsz": 640,
+  "ap50_95_per_class": {
+   "helmet": 0.7046,
+   "gloves": 0.6199,
+   "vest": 0.6987,
+   "boots": 0.6306,
+   "goggles": 0.5722,
+   "Person": 0.7583,
+   "no_helmet": 0.3337,
+   "no_goggle": 0.0118,
+   "no_gloves": 0.4003,
+   "no_boots": 0.5141,
+   "forklift": 0.5774,
+   "no_vest": 0.477
+  },
+  "recall_by_size": {
+   "<16": [
+    0.2447,
+    809
+   ],
+   "16-32": [
+    0.8003,
+    661
+   ],
+   "32-96": [
+    0.9349,
+    1245
+   ],
+   ">96": [
+    0.9573,
+    633
+   ]
+  },
+  "conf": 0.25,
+  "median_ms_per_image_batch1": 14.12,
+  "params_M": 2.54
+ },
+ "hires_s0": {
+  "imgsz": 960,
+  "ap50_95_per_class": {
+   "helmet": 0.7618,
+   "gloves": 0.6666,
+   "vest": 0.6962,
+   "boots": 0.6986,
+   "goggles": 0.6192,
+   "Person": 0.7695,
+   "no_helmet": 0.392,
+   "no_goggle": 0.0629,
+   "no_gloves": 0.4402,
+   "no_boots": 0.5999,
+   "forklift": 0.5584,
+   "no_vest": 0.4684
+  },
+  "recall_by_size": {
+   "<16": [
+    0.3659,
+    809
+   ],
+   "16-32": [
+    0.8396,
+    661
+   ],
+   "32-96": [
+    0.9382,
+    1245
+   ],
+   ">96": [
+    0.9542,
+    633
+   ]
+  },
+  "conf": 0.25,
+  "median_ms_per_image_batch1": 12.81,
+  "params_M": 2.54
+ },
+ "big_s0": {
+  "imgsz": 640,
+  "ap50_95_per_class": {
+   "helmet": 0.7571,
+   "gloves": 0.6913,
+   "vest": 0.7238,
+   "boots": 0.6978,
+   "goggles": 0.6768,
+   "Person": 0.7973,
+   "no_helmet": 0.4134,
+   "no_goggle": 0.0906,
+   "no_gloves": 0.457,
+   "no_boots": 0.5979,
+   "forklift": 0.5958,
+   "no_vest": 0.5018
+  },
+  "recall_by_size": {
+   "<16": [
+    0.3659,
+    809
+   ],
+   "16-32": [
+    0.879,
+    661
+   ],
+   "32-96": [
+    0.9422,
+    1245
+   ],
+   ">96": [
+    0.9589,
+    633
+   ]
+  },
+  "conf": 0.25,
+  "median_ms_per_image_batch1": 13.27,
+  "params_M": 9.96
+ },
+ "wsd_s0": {
+  "imgsz": 640,
+  "ap50_95_per_class": {
+   "helmet": 0.6889,
+   "gloves": 0.6242,
+   "vest": 0.6962,
+   "boots": 0.6379,
+   "goggles": 0.5925,
+   "Person": 0.7464,
+   "no_helmet": 0.322,
+   "no_goggle": 0.0177,
+   "no_gloves": 0.4059,
+   "no_boots": 0.5039,
+   "forklift": 0.5486,
+   "no_vest": 0.4634
+  },
+  "recall_by_size": {
+   "<16": [
+    0.2324,
+    809
+   ],
+   "16-32": [
+    0.8003,
+    661
+   ],
+   "32-96": [
+    0.9189,
+    1245
+   ],
+   ">96": [
+    0.9589,
+    633
+   ]
+  },
+  "conf": 0.25,
+  "median_ms_per_image_batch1": 13.47,
+  "params_M": 2.54
+ },
+ "nomos_s0": {
+  "imgsz": 640,
+  "ap50_95_per_class": {
+   "helmet": 0.6987,
+   "gloves": 0.619,
+   "vest": 0.6782,
+   "boots": 0.6388,
+   "goggles": 0.5745,
+   "Person": 0.7506,
+   "no_helmet": 0.3452,
+   "no_goggle": 0.0149,
+   "no_gloves": 0.4011,
+   "no_boots": 0.5138,
+   "forklift": 0.5299,
+   "no_vest": 0.465
+  },
+  "recall_by_size": {
+   "<16": [
+    0.2213,
+    809
+   ],
+   "16-32": [
+    0.7746,
+    661
+   ],
+   "32-96": [
+    0.9269,
+    1245
+   ],
+   ">96": [
+    0.9542,
+    633
+   ]
+  },
+  "conf": 0.25,
+  "median_ms_per_image_batch1": 13.34,
+  "params_M": 2.54
+ },
+ "long_s0": {
+  "imgsz": 640,
+  "ap50_95_per_class": {
+   "helmet": 0.7071,
+   "gloves": 0.6303,
+   "vest": 0.7153,
+   "boots": 0.6438,
+   "goggles": 0.5923,
+   "Person": 0.7656,
+   "no_helmet": 0.3443,
+   "no_goggle": 0.03,
+   "no_gloves": 0.4132,
+   "no_boots": 0.5459,
+   "forklift": 0.5713,
+   "no_vest": 0.4855
+  },
+  "recall_by_size": {
+   "<16": [
+    0.2818,
+    809
+   ],
+   "16-32": [
+    0.8306,
+    661
+   ],
+   "32-96": [
+    0.9325,
+    1245
+   ],
+   ">96": [
+    0.9542,
+    633
+   ]
+  },
+  "conf": 0.25,
+  "median_ms_per_image_batch1": 13.41,
+  "params_M": 2.54
+ }
+}

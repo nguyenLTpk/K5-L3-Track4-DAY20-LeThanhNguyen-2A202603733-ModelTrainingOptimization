@@ -11,6 +11,7 @@ Chia ngẫu nhiên từng ảnh sẽ đưa ảnh cùng mẫu vào cả train l�
 from __future__ import annotations
 
 import argparse
+import random
 import re
 import shutil
 from collections import Counter
@@ -89,19 +90,34 @@ def check(data: Path, limit: int) -> None:
     print(f"OK: không nhóm nào nằm ở hai split, không cặp ảnh nào khác split có dHash <= {limit}/256")
 
 
+def leak(src: Path) -> None:
+    """Đếm ảnh val/test cùng nhóm với train nếu chia ngẫu nhiên từng ảnh (mặc định của prepare_data.py, seed 0)."""
+    origin = {re.sub(r"^(tpl|cam)\d+_", "", p.stem).casefold(): p.stem.split("_")[0] if "_" in p.stem else None
+              for p in images_in(src / "images")}
+    keys = sorted(origin)
+    random.Random(0).shuffle(keys)
+    a, b = round(len(keys) * 0.6), round(len(keys) * 0.2)
+    train = {origin[k] for k in keys[:a]} - {None}
+    for name, part in (("val", keys[a:a + b]), ("test", keys[a + b:])):
+        print(f"chia ngẫu nhiên từng ảnh: {sum(origin[k] in train for k in part)}/{len(part)} ảnh {name} cùng nhóm với train")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--src", type=Path, help="thư mục construction-ppe gốc (có data.yaml, images/, labels/)")
     ap.add_argument("--out", type=Path, default=Path("data/ppe_src"))
     ap.add_argument("--check", type=Path, help="data/<tên> đã chia: kiểm rò rỉ và in phân bố lớp")
+    ap.add_argument("--leak", type=Path, help="data/ppe_src: đo rò rỉ nếu chia ngẫu nhiên từng ảnh")
     ap.add_argument("--limit", type=int, default=60, help="khoảng cách dHash (trên 256) coi là gần trùng")
     a = ap.parse_args()
     if a.check:
         check(a.check, a.limit)
+    elif a.leak:
+        leak(a.leak)
     elif a.src:
         build(a.src, a.out)
     else:
-        ap.error("cần --src hoặc --check")
+        ap.error("cần --src, --check hoặc --leak")
 
 
 if __name__ == "__main__":

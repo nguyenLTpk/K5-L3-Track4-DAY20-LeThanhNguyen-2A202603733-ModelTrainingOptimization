@@ -1,0 +1,34 @@
+{
+ "name": "long_s0",
+ "model": "yolo26n.pt",
+ "schedule": "linear",
+ "decay": 0.2,
+ "lpft": 0,
+ "args": {
+  "data": "data/ppe/data.yaml",
+  "epochs": 60,
+  "imgsz": 640,
+  "batch": 16,
+  "optimizer": "AdamW",
+  "lr0": 0.002,
+  "cache": "ram",
+  "workers": 2,
+  "seed": 0,
+  "device": "0",
+  "plots": true
+ },
+ "data_sha256": "9047f50f15fd3c0d67c4d7a9fc4f0f7c4419221e3bcccd46259b1403fbc7e5f6",
+ "data_splits_sha256": {
+  "train": "4a982eab8605f51f4231744604942ae3de45388a762107aa6f73bb8aa145ea04",
+  "val": "056fa404eb96c24ae0bad78b52341a6d8a50f4b1457137e3c7570a67e0b67801"
+ },
+ "env": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "ultralytics": "8.4.226",
+  "device": "Tesla T4",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "git": "09443b2-dirty"
+ },
+ "minutes": 10.83
+}
