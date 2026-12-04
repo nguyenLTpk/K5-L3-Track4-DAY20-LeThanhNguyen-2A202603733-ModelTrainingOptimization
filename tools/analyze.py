@@ -53,6 +53,7 @@ def main() -> None:
     ap.add_argument("runs", nargs="+")
     ap.add_argument("--conf", type=float, default=0.25)
     ap.add_argument("--errors", nargs=2, metavar=("TRƯỚC", "SAU"), help="vẽ ảnh lỗi của hai run cạnh nhau")
+    ap.add_argument("--name", default="analysis_val", help="tên file kết quả trong figures/")
     a = ap.parse_args()
     import matplotlib
     matplotlib.use("Agg")
@@ -85,7 +86,7 @@ def main() -> None:
                     "median_ms_per_image_batch1": round(float(np.median(ms)), 2),
                     "params_M": round(sum(x.numel() for x in model.model.parameters()) / 1e6, 2)}
         print(run, json.dumps(out[run], ensure_ascii=False), flush=True)
-    (FIGS / "analysis_val.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (FIGS / f"{a.name}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     colors = ["#718096", "#2b6cb0", "#c05621", "#2f855a", "#6b46c1", "#b83280"]
     fig, ax = plt.subplots(1, 2, figsize=(13, 4.4), dpi=130, width_ratios=[1, 2])
@@ -105,7 +106,7 @@ def main() -> None:
         x.grid(axis="y", alpha=0.25)
         x.set_ylim(0, 1.02)
     fig.tight_layout()
-    fig.savefig(FIGS / "analysis_val.png")
+    fig.savefig(FIGS / f"{a.name}.png")
 
     for stem, crop in ERRORS if a.errors else []:
         f = next(p for p in images if p.stem == stem)

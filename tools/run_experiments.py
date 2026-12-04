@@ -32,6 +32,24 @@ EXPERIMENTS: dict[str, tuple[list[str], dict]] = {
     # H5: mosaic ghép 4 ảnh làm vật nhỏ còn nhỏ hơn -> tắt mosaic giúp vật nhỏ.
     "nomos": ([], {"mosaic": 0.0}),
 }
+BIG = {"model": "yolo26s.pt"}
+# PHẦN CỘNG THÊM: chạy sau khi đã chốt big và đã đo test. Chỉ đo trên val, không đổi cấu hình chốt, không đo lại test.
+# Mọi cấu hình dưới đây so với big. Quy tắc viết trước khi chạy:
+# B1 Tìm LR trong ngân sách 5 run ngắn: 10 epoch, seed 0, warmup và close_mosaic thu ngắn theo tỷ lệ. LR có
+#    val mAP50-95 cao nhất được chạy lại đủ 30 epoch ở 3 seed ghép cặp với big. Nếu LR thắng là 0.002 thì giữ big.
+LRS = {"05": 0.0005, "10": 0.001, "20": 0.002, "40": 0.004, "80": 0.008}
+for k, lr in LRS.items():
+    EXPERIMENTS[f"scr{k}"] = ([], {**BIG, "lr0": lr, "epochs": 10, "warmup_epochs": 1, "close_mosaic": 3})
+    if lr != COMMON["lr0"]:
+        EXPERIMENTS[f"lr{k}"] = ([], {**BIG, "lr0": lr})
+# B2 Repeat Factor Sampling (ngoài menu, LVIS 2019), giả thuyết: no_goggle kém vì hiếm -> lặp ảnh có lớp hiếm giúp
+#    lớp hiếm. ~764 dòng/epoch thay vì 597, nên 24 epoch để tổng số bước gần bằng 30 epoch của big.
+EXPERIMENTS["rfs"] = ([], {**BIG, "data": "data/ppe/lists/rfs_s{seed}.yaml", "epochs": 24})
+# B3 Learning curve: 25% / 50% ảnh train, số epoch tăng tỷ lệ nghịch để số bước cập nhật xấp xỉ bằng big.
+EXPERIMENTS["lc25"] = ([], {**BIG, "data": "data/ppe/lists/lc25_s{seed}.yaml", "epochs": 120, "warmup_epochs": 12,
+                            "close_mosaic": 40, "patience": 0})
+EXPERIMENTS["lc50"] = ([], {**BIG, "data": "data/ppe/lists/lc50_s{seed}.yaml", "epochs": 60, "warmup_epochs": 6,
+                            "close_mosaic": 20, "patience": 0})
 # Quy tắc chốt (đặt trước): val mAP50-95 cao nhất ở seed 0 và recall không thấp hơn base.
 # Sau đó chạy ghép cặp seed 1 và 2 cho base và cấu hình chốt.
 
@@ -50,8 +68,9 @@ def main() -> None:
         if not m or m[1] not in EXPERIMENTS:
             raise SystemExit(f"{run}: cần dạng <cấu hình>_s<seed>, cấu hình thuộc {list(EXPERIMENTS)}")
         flags, change = EXPERIMENTS[m[1]]
-        kv = {**COMMON, **change, "seed": m[2]}
-        tool("train", "--name", run, "--reuse", *flags, f"data={DATA}", *(f"{k}={v}" for k, v in kv.items()))
+        kv = {"data": DATA, **COMMON, **change, "seed": m[2]}
+        kv["data"] = kv["data"].format(seed=m[2])
+        tool("train", "--name", run, "--reuse", *flags, *(f"{k}={v}" for k, v in kv.items()))
         tool("evaluate", f"runs/{run}", "--data", DATA, "--reuse", *(["--preview"] if m[2] == "0" else []))
 
 
