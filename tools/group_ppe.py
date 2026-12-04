@@ -1,4 +1,4 @@
-"""Gắn mã nguồn vào tên ảnh construction-ppe để prepare_data.py --group chia tập không rò rỉ.
+r"""Gắn mã nguồn vào tên ảnh construction-ppe để prepare_data.py --group chia tập không rò rỉ.
 
     python tools/group_ppe.py --src /content/datasets/construction-ppe --out data/ppe_src
     python tools/prepare_data.py --source data/ppe_src --name ppe --group "^((?:tpl|cam)\d+)_"
